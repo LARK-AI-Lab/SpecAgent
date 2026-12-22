@@ -41,9 +41,8 @@ from specagent.runtime.gateway import (
 
 LOG = logging.getLogger("specagent.server")
 
-# The paper's MCP-Atlas setting: every GatewayConfig field it sets away from the default. The
-# CLI defaults are these values; ``verifier_extra_body`` is the thinking switch of the provider
-# used for that setting and usually needs adjusting for another provider.
+# Default MCP-Atlas adapter settings for the CLI. Adjust verifier_extra_body
+# for the provider's thinking controls.
 MCP_ATLAS_SETTING: dict[str, Any] = {
     "horizon": 6,
     "verifier_max_tokens": 500,
@@ -62,6 +61,8 @@ MCP_ATLAS_SETTING: dict[str, Any] = {
     "corrector_reask_invalid_call": True,
     "weak_overflow_resample": True,
     "strong_overflow_drop": True,
+    # Long-horizon QA fallback: once the transcript contains at least 30 tool
+    # results, Strong takes over all remaining steps instead of reviewing Weak drafts.
     "strong_takeover_after_tool_results": 30,
 }
 

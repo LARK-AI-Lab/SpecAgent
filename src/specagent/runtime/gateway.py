@@ -234,8 +234,9 @@ class GatewayConfig:
     weak_overflow_resample: bool = False
     # The same for Strong requests (verifier payload and repair transcript).
     strong_overflow_drop: bool = False
-    # Weak step budget: once the transcript holds this many tool results, Strong owns the rest of
-    # the task (tools kept, one handoff note). 0 disables it.
+    # Optional long-horizon QA fallback. Count tool-result messages, not draft
+    # steps. Strong keeps tool access and finishes the task without handing
+    # control back to Weak. Set to 0 to disable.
     strong_takeover_after_tool_results: int = 0
 
     def __post_init__(self) -> None:
